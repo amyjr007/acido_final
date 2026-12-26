@@ -2859,7 +2859,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.511.0</div>
+<div id="versao">v1.512.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4400,7 +4400,7 @@ function prateleira(qual, aVista = false) {   // 'acidos', 'bases', 'oxidos', 's
 // Ácidos: começam com H · Bases: terminam em OH · Sais: o resto · Óxidos: só 2 elementos, O à direita
 // (v1.232) trocou de lugar com a tabela periódica (a tabela foi pro z -16.5)
 const ARM = { x: SALA.x0 + 0.05, z: 9, larg: 13, prof: 3.6, base: SALA.piso, alt: 17.6 };
-const armario = new THREE.Group(), armPlacas = [], armPapeis = [], armEscuro = [];   // usados na cena do dialogo1.1
+const armario = new THREE.Group(), armPlacas = [], armPapeis = [], armEscuro = [], armOutros = [];   // armOutros (v1.512): meshes das bases, sais e óxidos (frascos, placa e número), com material próprio pra escurecer   // usados na cena do dialogo1.1
 armario.position.set(ARM.x, 0, ARM.z);
 scene.add(armario);
 (function montarArmario() {
@@ -4451,8 +4451,15 @@ scene.add(armario);
       fr.position.set(cx - 0.2, yPrat + 0.15, (W - 2.2) / 2 - passo * (i + 0.5));   // 1º item à esquerda de quem olha
       fr.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       armario.add(fr);
+      if (k) armOutros.push(fr);
     });
+    if (k) armOutros.push(placa, papel);
   });
+  // (v1.512) as bases, os sais e os óxidos escurecem sozinhos (sem pano na frente): cada mesh ganha uma cópia do material
+  armOutros.splice(0).forEach(obj => obj.traverse(o => {
+    if (!o.isMesh) return;
+    o.material = o.material.clone(); o.userData.cor0 = o.material.color.clone(); armOutros.push(o);
+  }));
   // panos escuros na frente da estante: [0] só os ácidos, [1] as outras três prateleiras
   const corte = y1 - hComp + 0.18;
   [[corte, y1], [y0, corte]].forEach(([a, b]) => {
@@ -9432,8 +9439,11 @@ function grudar11(obj, atraso = 0) {   // placa ou papel entra crescendo, com um
     obj.visible = true; obj.scale.setScalar(Math.max(0.01, e));
   });
 }
+let armOutrasEsc = 0;   // (v1.512) 0 = normal … 1 = preto
+function armOutrasPor(v) { armOutrasEsc = v; armOutros.forEach(o => o.material.color.copy(o.userData.cor0).multiplyScalar(1 - v)); }
 function escuro11(acidos, outras, ms = 1000) {
-  [acidos, outras].forEach((alvo, i) => {
+  if (armOutrasEsc !== outras) { const de = armOutrasEsc; anima11(ms, k => armOutrasPor(de + (outras - de) * k)); }   // (v1.512) escurece os frascos, nomes e números das outras categorias, no lugar do pano escuro
+  [acidos].forEach((alvo, i) => {
     const m = armEscuro[i], de = m.material.opacity;
     if (de === alvo) return;
     m.visible = true;
@@ -9463,7 +9473,7 @@ function resetCena11() {
   cena11Id++;
   armPlacas.forEach(p => { p.visible = true; p.scale.setScalar(1); });   // fora do 1.1 a estante tem os nomes
   armPapeis.forEach(p => { p.visible = false; });
-  armEscuro.forEach(m => { m.visible = false; m.material.opacity = 0; });
+  armEscuro.forEach(m => { m.visible = false; m.material.opacity = 0; }); armOutrasPor(0);
   substTitle.classList.remove('show', 'topo', 'jogo');
   substDesc.classList.remove('show');
   cadeiasParar();
