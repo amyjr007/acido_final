@@ -2859,7 +2859,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.509.0</div>
+<div id="versao">v1.510.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6984,9 +6984,10 @@ const EVENTOS = {
     { t: 31.04, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
     { t: 33.76, fn: () => mostrarSubstTitulo('Substâncias Orgânicas', true) },    // "as substâncias orgânicas"
     { t: 36.96, fn: () => mostrarSubstDesc('Formadas principalmente por carbono', true) },   // "formadas principalmente por carbono"
-    { t: 38.60, fn: cadeiasPassar },                                         // "com átomos ligados em cadeias…": moléculas completas sobem
+    { t: 38.60, fn: () => cadeiasPassar(6580) },                          // (v1.510) mais devagar: a última sai no fim da pausa depois de "enormes!" (43,68 − 38,60 + 1,5 s)                                         // "com átomos ligados em cadeias…": moléculas completas sobem
     { t: 39.28, fn: () => { substDesc.insertAdjacentHTML('beforeend', '<br><span style="display:inline-block;animation:stIn .6s both">com átomos ligados em cadeias</span>'); } },   // "com átomos ligados"
-    { t: 43.05, fn: cadeiasParar },                                         // no fim de "enormes!" a tela já está livre
+    { t: 43.68, fn: () => { cenaSegue = true; pausarAudio(1500); setTimeout(() => { cenaSegue = false; }, 1600); } },   // (v1.510) "enormes!": pausa 1,5 s, com as cadeias ainda subindo
+    { t: 43.73, fn: cadeiasParar },                                         // depois da pausa a tela já está livre
     { t: 43.78, fn: () => { stSair(); esconderSubstTd(); } },                // "Do outro…"
     { t: 44.72, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "as substâncias inorgânicas"
     { t: 46.64, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela periódica') },   // "que reúnem quase todo o resto da tabela periódica"
@@ -9391,13 +9392,14 @@ function cadeiasDesenhar(ms) {
     cadeiasSVG[i].style.transform = `translate(${x}px, ${y}px) rotate(${c.g * (1 - 2 * k)}deg) scale(${esc})`;
   });
 }
-function cadeiasPassar() {
+function cadeiasPassar(durTotal) {   // (v1.510) durTotal: em quantos ms (de fala) a última cadeia sai da tela; sem ele, CADEIAS_MS
   if (!cadeiasSVG) cadeiasMontar();
   cancelAnimationFrame(cadeiasRAF);
   let ms = 0, antes = animNow();
+  const fator = durTotal ? CADEIAS_MS / durTotal : 1;
   cadeiasDesenhar(0); cadeiasEl.classList.add('on');
   (function passo() {
-    const agora = animNow(); ms += (agora - antes) * player.playbackRate; antes = agora;
+    const agora = animNow(); ms += (agora - antes) * player.playbackRate * fator; antes = agora;
     cadeiasDesenhar(ms);
     cadeiasRAF = ms < CADEIAS_MS ? requestAnimationFrame(passo) : null;
   })();
