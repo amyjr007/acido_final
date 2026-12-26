@@ -2513,7 +2513,7 @@
   #cadeias { position: fixed; inset: 0; z-index: 38; overflow: hidden; pointer-events: none;
     opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
   #cadeias.on { opacity: .62; visibility: visible; transition: opacity .3s ease; }
-  #cadeias svg { position: absolute; left: 0; top: 0; overflow: visible; will-change: transform; filter: drop-shadow(0 0 1.5px #06150c) drop-shadow(0 0 2px #06150c); }
+  #cadeias canvas { position: absolute; left: 0; top: 0; will-change: transform; transform-origin: 50% 50%; }   /* (v1.514) canvas pronto, sem filtro */
   #cadeias line { stroke: var(--acid); stroke-width: 2.4; stroke-linecap: round; }
   #cadeias text { fill: #f2fbe4; stroke: #06150c; stroke-width: 3px; paint-order: stroke; font: 800 19px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
   #cadeias .at-H { fill: #b9d7a6; font-size: 15px; }
@@ -2890,7 +2890,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.513.0</div>
+<div id="versao">v1.514.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4310,6 +4310,7 @@ function _montarSubstSo() {
     const fr = frascoComRotulo(f, n, cor, { liquido: tp[0] === 'l', ambar: tp.length > 1, nivel: tp[0] === 'l' ? 0.7 : 0.6, tampa: tp[0] === 'l' ? matMadeiraEsc : matPlastico, peq: true });
     fr.scale.setScalar(esc);
     const o = naPrat ? poePrat(fr, x, y, z, -Math.PI / 2) : poe(fr, x, y, z, -Math.PI / 2);
+    o.traverse(m => { if (m.isMesh) m.castShadow = false; });   // (v1.514) os muitos frascos não projetam sombra (bem mais leve)
     if (naPrat) { o.visible = !pratAtual; o.userData.esc = esc; }
     o.traverse(m => { if (m.isMesh && m.material.map && renderer.initTexture) renderer.initTexture(m.material.map); });
   }
@@ -6669,8 +6670,11 @@ function animate() {
     glow18b.material.opacity = glow18Base.b * fl;
   }
 
+  // (v1.514) enquanto as cadeias sobem, a câmera está parada atrás de um véu: o 3D é desenhado só 1 quadro em 3
+  if (typeof cadeiasRAF !== 'undefined' && cadeiasRAF && (_quadro3d = (_quadro3d + 1) % 3)) return;
   renderer.render(scene, camera);
 }
+let _quadro3d = 0;
 animate();
 
 addEventListener('resize', () => {
@@ -9404,35 +9408,54 @@ const CADEIAS = (() => {
 })();
 const cadeiasEl = $id('cadeias');
 let cadeiasRAF = null, cadeiasSVG = null;
+addEventListener('load', () => setTimeout(() => { if (!cadeiasSVG) cadeiasMontar(); }, 1500));   // (v1.514) já deixa as moléculas desenhadas
+// (v1.514) mais leve: cada molécula é desenhada UMA vez num canvas (sem filtros SVG nem textos ao vivo);
+// a animação só move/gira esses canvas (o compositor faz o resto)
+let cadeiasEsc0 = 1;
+function cadeiasEscala() { const H = innerHeight, W = innerWidth; return Math.min(1.35, H / 820, Math.max(.78, W / 480)); }
 function cadeiasMontar() {
-  const L = 36;
+  const L = 36, esc = cadeiasEsc0 = cadeiasEscala(), dpr = Math.min(2, devicePixelRatio || 1);
+  const COR = { H: '#b9d7a6', O: '#ff8f80', N: '#8fc4ff' };
   cadeiasSVG = CADEIAS.map(c => {
     const xs = c.at.map(a => a[1] * L), ys = c.at.map(a => a[2] * L);
     const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
     const P = xs.map((x, i) => [x - mx, ys[i] - my]);
     const larg = Math.max(...xs) - mx, alt = Math.max(...ys) - my, g = Math.abs(c.g) * Math.PI / 180;
     c.meia = alt * Math.cos(g) + larg * Math.sin(g) + 12;   // meia altura, já girada: a molécula entra e sai rente à borda da tela
-    let h = '';
-    c.lg.forEach(([i, j, n]) => {
-      const [x1, y1] = P[i], [x2, y2] = P[j], m = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / m, uy = (y2 - y1) / m;
-      const f1 = c.at[i][0] === 'H' ? 8.5 : 10.5, f2 = c.at[j][0] === 'H' ? 8.5 : 10.5;
-      (n === 2 ? [-3, 3] : [0]).forEach(o => {
-        h += `<line x1="${x1 + ux * f1 - uy * o}" y1="${y1 + uy * f1 + ux * o}" x2="${x2 - ux * f2 - uy * o}" y2="${y2 - uy * f2 + ux * o}"/>`;
+    const pad = 16, w = (2 * larg + 2 * pad) * esc, h = (2 * alt + 2 * pad) * esc;
+    const cv = document.createElement('canvas');
+    cv.width = Math.ceil(w * dpr); cv.height = Math.ceil(h * dpr);
+    cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv._w = w; cv._h = h;
+    const q = cv.getContext('2d');
+    q.scale(dpr * esc, dpr * esc); q.translate(larg + pad, alt + pad);
+    q.lineCap = 'round';
+    const lig = (cor, lw) => {
+      q.strokeStyle = cor; q.lineWidth = lw; q.beginPath();
+      c.lg.forEach(([i, j, n]) => {
+        const [x1, y1] = P[i], [x2, y2] = P[j], m = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / m, uy = (y2 - y1) / m;
+        const f1 = c.at[i][0] === 'H' ? 8.5 : 10.5, f2 = c.at[j][0] === 'H' ? 8.5 : 10.5;
+        (n === 2 ? [-3, 3] : [0]).forEach(o => { q.moveTo(x1 + ux * f1 - uy * o, y1 + uy * f1 + ux * o); q.lineTo(x2 - ux * f2 - uy * o, y2 - uy * f2 + ux * o); });
       });
+      q.stroke();
+    };
+    lig('#06150c', 5.4); lig('#a6e534', 2.4);   // contorno escuro (no lugar do drop-shadow) + a ligação verde
+    q.textAlign = 'center'; q.textBaseline = 'middle'; q.lineJoin = 'round';
+    P.forEach(([x, y], i) => {
+      const el = c.at[i][0];
+      q.font = (el === 'H' ? '800 15px' : '800 19px') + ' system-ui, sans-serif';
+      q.strokeStyle = '#06150c'; q.lineWidth = 4; q.strokeText(el, x, y + 1);
+      q.fillStyle = COR[el] || '#f2fbe4'; q.fillText(el, x, y + 1);
     });
-    P.forEach(([x, y], i) => { h += `<text class="at-${c.at[i][0]}" x="${x}" y="${y}">${c.at[i][0]}</text>`; });
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    el.setAttribute('width', 1); el.setAttribute('height', 1); el.innerHTML = h;
-    cadeiasEl.appendChild(el);
-    return el;
+    cadeiasEl.appendChild(cv);
+    return cv;
   });
 }
 function cadeiasDesenhar(ms) {
-  const H = innerHeight, W = innerWidth, esc = Math.min(1.35, H / 820, Math.max(.78, W / 480));
+  const H = innerHeight, W = innerWidth, esc = cadeiasEscala(), ajuste = esc / cadeiasEsc0;
   CADEIAS.forEach((c, i) => {
     const k = Math.min(1, Math.max(0, (ms - c.d) / c.dur)), f = c.meia * esc;
-    const y = H + f - (H + 2 * f) * k, x = W * c.x + Math.sin(k * 5 + i) * 6;
-    cadeiasSVG[i].style.transform = `translate(${x}px, ${y}px) rotate(${c.g * (1 - 2 * k)}deg) scale(${esc})`;
+    const y = H + f - (H + 2 * f) * k, x = W * c.x + Math.sin(k * 5 + i) * 6, el = cadeiasSVG[i];
+    el.style.transform = `translate3d(${(x - el._w / 2).toFixed(1)}px, ${(y - el._h / 2).toFixed(1)}px, 0) rotate(${(c.g * (1 - 2 * k)).toFixed(2)}deg)` + (Math.abs(ajuste - 1) > .01 ? ` scale(${ajuste})` : '');
   });
 }
 function cadeiasPassar(durTotal) {   // (v1.510) durTotal: em quantos ms (de fala) a última cadeia sai da tela; sem ele, CADEIAS_MS
