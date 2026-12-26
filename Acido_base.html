@@ -2859,7 +2859,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.510.0</div>
+<div id="versao">v1.511.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6980,6 +6980,7 @@ const EVENTOS = {
     { t: 14.80, fn: () => irParaCamera(CAM_D1B_FIM, true, 6900, false, true) },   // (v1.509) passeia sem parar até o fim da bancada (com 10% de zoom out)…
     { t: 21.75, fn: () => irParaCamera(CAM_D1B_VOLTA, true, 5700, false, true) },  // …e volta, até "Pra facilitar"
     { t: 19.99, fn: stSair },                                                // depois de "diferentes!"
+    { t: 27.20, fn: () => { cenaSegue = true; pausarAudio(1000); setTimeout(() => { cenaSegue = false; }, 1100); } },   // (v1.511) silêncio depois de "substâncias!": pausa 1 s (a câmera termina a volta)
     { t: 27.55, fn: () => irParaCamera(CAM_COMECO, true, 1900) },            // "Pra facilitar": volta pra parede da frente
     { t: 31.04, fn: () => stShow('top', 'Dois grupos de substâncias', 'st-parte') },   // "dois grandes grupos"
     { t: 33.76, fn: () => mostrarSubstTitulo('Substâncias Orgânicas', true) },    // "as substâncias orgânicas"
