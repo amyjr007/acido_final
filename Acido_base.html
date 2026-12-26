@@ -248,41 +248,72 @@
   }
   #quickNav .seta { color: var(--acid); margin-right: 8px; }
 
+  /* (v1.513) sumário redesenhado: painel de vidro escuro, alça, cabeçalho com contagem, itens em linhas arredondadas com selo numerado */
   #sheetOverlay {
     position: fixed; inset: 0; z-index: 69;
-    background: rgba(4, 10, 4, 0.55);
+    background: radial-gradient(ellipse at 50% 100%, rgba(4, 10, 4, .35), rgba(2, 6, 2, .7)); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
   }
   #sheet {   /* fino e centralizado: a largura do maior título da lista */
     position: fixed; left: 50%; bottom: 0; z-index: 70;
-    width: max-content; max-width: 94vw;
-    background: #0d2110; color: var(--texto);
-    border: 2px solid var(--acid); border-bottom: 0; border-radius: 20px 20px 0 0;
-    max-height: 72vh; display: flex; flex-direction: column;
-    transform: translate(-50%, 105%); transition: transform .35s ease;
+    width: max-content; min-width: min(380px, 94vw); max-width: 94vw;
+    background: linear-gradient(180deg, rgba(22, 44, 22, .97) 0%, rgba(10, 24, 11, .98) 60%); color: var(--texto);
+    border: 1px solid rgba(166, 229, 52, .35); border-bottom: 0; border-radius: 26px 26px 0 0;
+    box-shadow: 0 -18px 50px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(0, 0, 0, .3);
+    max-height: 76vh; display: flex; flex-direction: column;
+    transform: translate(-50%, 105%); transition: transform .42s cubic-bezier(.2, .9, .25, 1);
     font-family: system-ui, sans-serif;
     padding-bottom: env(safe-area-inset-bottom);
   }
+  #sheet::before { content: ""; display: block; width: 44px; height: 5px; margin: 9px auto 0; border-radius: 3px; background: rgba(234, 247, 217, .25); }   /* alça */
   #sheet.open { transform: translate(-50%, 0); }
-  @media (max-width: 520px) { #sheetList li { white-space: normal; } }   /* celular: o título longo quebra a linha em vez de passar da tela */
   .sheet-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 18px 10px; border-bottom: 1px solid rgba(166,229,52,.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 18px 12px 22px;
   }
-  .sheet-head span { font-size: 17px; font-weight: 800; color: var(--acid); letter-spacing: 1px; }
+  .sheet-head span { display: flex; flex-direction: column; gap: 2px; font-size: 21px; font-weight: 900; color: #f2fbe4; letter-spacing: .3px; }
+  .sheet-head span small { font-size: 12.5px; font-weight: 600; color: rgba(166, 229, 52, .8); letter-spacing: .4px; }
   #sheetClose {
-    width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(166,229,52,.45);
-    background: transparent; color: var(--acid); font-size: 16px; cursor: pointer;
+    flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0;
+    background: rgba(234, 247, 217, .08); color: #eaf7d9; font-size: 15px; cursor: pointer; transition: background .2s ease, transform .15s ease;
   }
+  #sheetClose:hover { background: rgba(234, 247, 217, .16); }
+  #sheetClose:active { transform: scale(.92); }
   #sheetList {
-    margin: 0; padding: 6px 18px 18px 40px; overflow-y: auto;
+    list-style: none; margin: 8px 0 0; padding: 4px 12px 18px; overflow-y: auto; counter-reset: sm;
+    border-top: 1px solid rgba(166, 229, 52, .14);
+    scrollbar-width: thin; scrollbar-color: rgba(166, 229, 52, .45) transparent;
   }
+  #sheetList::-webkit-scrollbar { width: 6px; }
+  #sheetList::-webkit-scrollbar-thumb { background: rgba(166, 229, 52, .4); border-radius: 3px; }
   #sheetList li {
-    padding: 13px 10px; white-space: nowrap; font-size: 15px; cursor: pointer;
-    border-bottom: 1px solid rgba(166, 229, 52, 0.12);
+    position: relative; display: flex; align-items: center; gap: 13px;
+    margin: 3px 0; padding: 10px 14px 10px 10px; border-radius: 14px;
+    white-space: nowrap; font-size: 15.5px; line-height: 1.3; color: #dfeccf; cursor: pointer;
+    transition: background .18s ease, color .18s ease, transform .12s ease;
   }
-  #sheetList li::marker { color: var(--acid); font-weight: 800; }
-  #sheetList li.ativa { color: var(--acid); font-weight: 800; }
-  #sheetList li:active { background: rgba(166, 229, 52, 0.1); }
+  #sheetList li:hover { background: rgba(166, 229, 52, .07); color: #f2fbe4; }
+  #sheetList li:active { transform: scale(.985); background: rgba(166, 229, 52, .13); }
+  #sheetList .sm-num {
+    flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+    color: var(--acid); background: rgba(166, 229, 52, .1); border: 1px solid rgba(166, 229, 52, .3);
+  }
+  #sheetList .sm-tit { flex: 1 1 auto; }
+  #sheetList .sm-tag {
+    flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+    color: #ffd0e8; background: rgba(255, 93, 177, .16); border: 1px solid rgba(255, 93, 177, .35);
+  }
+  #sheetList li.quiz .sm-num { color: #ff8cc8; background: rgba(255, 93, 177, .12); border-color: rgba(255, 93, 177, .35); }
+  #sheetList li.feita .sm-num { color: #0a1a06; background: rgba(166, 229, 52, .55); border-color: transparent; }   /* seções já passadas */
+  #sheetList li.feita { color: rgba(223, 236, 207, .72); }
+  #sheetList li.ativa {
+    color: #f6ffe9; font-weight: 800;
+    background: linear-gradient(90deg, rgba(166, 229, 52, .2), rgba(166, 229, 52, .06));
+    box-shadow: inset 0 0 0 1px rgba(166, 229, 52, .38);
+  }
+  #sheetList li.ativa .sm-num { color: #0a1a06; background: linear-gradient(135deg, #c8f76a, var(--acid-2)); border-color: transparent; box-shadow: 0 0 14px var(--acid-glow); }
+  #sheetList li.ativa::after { content: "agora"; flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #0a1a06; background: var(--acid); }
+  @media (max-width: 520px) { #sheetList li { white-space: normal; } }   /* celular: o título longo quebra a linha em vez de passar da tela */
   /* VELOCIDADE DA FALA e LEGENDAS no sumário (lado a lado, acima da lista) */
   .sheet-opcoes { display: flex; gap: 10px; padding: 12px 18px 4px; }
   .nav-vel, .nav-leg {
@@ -2859,7 +2890,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.512.0</div>
+<div id="versao">v1.513.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3533,7 +3564,7 @@
 <div id="sheetOverlay" hidden></div>
 <div id="sheet">
   <div class="sheet-head">
-    <span>Sum&aacute;rio</span>
+    <span>Sum&aacute;rio<small id="sheetConta"></small></span>
     <button id="sheetClose" aria-label="Fechar sumário">&#10005;</button>
   </div>
   <div class="sheet-opcoes">
@@ -8922,9 +8953,11 @@ const SUMARIO = [
   { titulo: 'Quiz 5', faixa: idxFaixa('quiz5-1'), acao: abrirQuiz5 },
 ];
 
-SUMARIO.forEach(item => {
+SUMARIO.forEach((item, i) => {
   const li = document.createElement('li');
-  li.innerHTML = item.titulo;   // permite subscritos (ex.: H3PO4) nos títulos
+  const ehQuiz = /^(Quiz|Minigame)/i.test(item.titulo.replace(/<[^>]+>/g, ''));
+  li.innerHTML = `<span class="sm-num">${i + 1}</span><span class="sm-tit">${item.titulo}</span>` + (ehQuiz ? '<span class="sm-tag">' + (/^Minigame/i.test(item.titulo) ? 'jogo' : 'quiz') + '</span>' : '');   // permite subscritos (ex.: H3PO4) nos títulos
+  if (ehQuiz) li.classList.add('quiz');
   li.addEventListener('click', () => {
     fecharSumario();
     if (typeof item.acao === 'function') item.acao();
@@ -8932,6 +8965,7 @@ SUMARIO.forEach(item => {
   });
   $id('sheetList').appendChild(li);
 });
+$id('sheetConta').textContent = SUMARIO.length + ' seções';
 
 // wiring da lista "Béquer" (1.8G1) — botão abre um menu vertical com todos os líquidos empilhados; escolher fecha (encolhe)
 const c18gLista = $id('c18gLista');
@@ -9000,7 +9034,7 @@ $id('c18gEscolher').addEventListener('click', () => {
 // opções do exemplo do 1.8K (precisa rodar depois da definição do $id)
 $id('c18kOpcoes').querySelectorAll('button').forEach(b => b.addEventListener('click', () => c18ExResponder(b.dataset.op)));
 
-function abrirSumario()  { sheet.classList.add('open');    sheetOverlay.hidden = false; }
+function abrirSumario()  { sheet.classList.add('open');    sheetOverlay.hidden = false; const at = $id('sheetList').querySelector('li.ativa'); if (at) setTimeout(() => at.scrollIntoView({ block: 'center' }), 60); }   // (v1.513) abre mostrando a seção atual
 function fecharSumario() { sheet.classList.remove('open'); sheetOverlay.hidden = true;  }
 
 $id('quickNav').addEventListener('click', abrirSumario);
@@ -9011,7 +9045,8 @@ function marcarSumario() {
   // destaca a seção cuja faixa inicial é a mais próxima (<=) da faixa atual — robusto a itens fora de ordem
   let ativo = -1, melhor = -1;
   SUMARIO.forEach((item, i) => { if (item.faixa <= faixaAtual && item.faixa >= melhor) { melhor = item.faixa; ativo = i; } });
-  [...$id('sheetList').children].forEach((li, i) => li.classList.toggle('ativa', i === ativo));
+  [...$id('sheetList').children].forEach((li, i) => { li.classList.toggle('ativa', i === ativo); li.classList.toggle('feita', ativo >= 0 && i < ativo); });
+  const at = $id('sheetList').children[ativo]; if (at && $id('sheet').classList.contains('open')) at.scrollIntoView({ block: 'nearest' });
 }
 
 // ---------- Camada de textos: cenas sincronizadas ao áudio ----------
