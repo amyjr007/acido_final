@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0c1c0b">
+<title>Quiz — Ácidos Inorgânicos</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --acid: #a6e534; --painel: rgba(11, 26, 12, .92); --crimson: #d81b60; --azul: #6fb7ff; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, "Segoe UI", sans-serif; color: #eaf7d9;
+    background: radial-gradient(120% 90% at 50% 0%, #14311a 0%, #0c1c0b 55%, #071206 100%);
+    overflow: hidden; user-select: none;
+  }
+  #versao { position: fixed; left: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 80; font-size: 11px; color: #6f8a4f; }
+
+  /* ---------- Tela inicial ---------- */
+  #inicio { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; transition: opacity .5s ease; }
+  #inicio h1 { margin: 0; font-size: clamp(26px, 8vw, 44px); font-weight: 900; letter-spacing: .01em; }
+  #inicio p { margin: 0; max-width: 520px; font-size: clamp(15px, 4.4vw, 19px); color: #cfe3b6; line-height: 1.35; }
+  .btnPrim {
+    font: 900 clamp(17px, 5vw, 22px) system-ui, sans-serif; color: #0a1a06; padding: .65em 2em; border: none; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(145deg, #c6ff5a, #8fd41f); box-shadow: 0 6px 22px rgba(120, 200, 40, .45), inset 0 2px 4px rgba(255, 255, 255, .5);
+    transition: transform .15s ease;
+  }
+  .btnPrim:active { transform: scale(.95); }
+  .hide { opacity: 0; pointer-events: none; }
+
+  /* ---------- Quiz ---------- */
+  #quiz { position: fixed; inset: 0; z-index: 30; display: none; opacity: 0; transition: opacity .5s ease;
+    padding: calc(18px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); overflow: hidden; }
+  #quiz.show { display: block; opacity: 1; }
+  #progresso { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); font-size: 13px; color: #9fc06a; font-weight: 700; }
+  #inner { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; will-change: transform, opacity; padding-top: 22px; }
+  #letra { position: absolute; left: 5%; top: 58%; transform: translateY(-50%); z-index: 2; font: 800 clamp(22px, 6.5vw, 32px) Georgia, serif; color: #ffd21e; text-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
+  #titulo { text-align: center; max-width: 640px; }
+  #num { font-weight: 900; font-size: clamp(19px, 5.6vw, 28px); color: #ffd21e; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); }
+  #perg { margin-top: 6px; font-weight: 700; line-height: 1.28; font-size: clamp(16px, 4.6vw, 23px); color: #eaf7d9; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); }
+  #palco { position: relative; display: flex; align-items: center; justify-content: center; flex: 1; width: 100%; min-height: 40px; }
+  #palco .frasco { width: clamp(140px, 40vw, 190px); filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .5)); }
+  #palco .etiqueta { display: inline-block; max-width: 86vw; padding: 18px 30px; border-radius: 12px; background: #efe4c6; border: 2px solid #c9b587; color: #2c2013;
+    font-weight: 800; font-size: clamp(22px, 6.5vw, 33px); box-shadow: 0 8px 22px rgba(0, 0, 0, .4); white-space: nowrap; }
+  #palco.pop { animation: pop .6s cubic-bezier(.2, .8, .2, 1.5); }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(40px) scale(.4) rotate(-12deg); } 60% { opacity: 1; transform: translateY(-6px) scale(1.1) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+  #alts { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px; }
+  .alt { width: 100%; font: 700 clamp(16px, 4.6vw, 20px) system-ui, sans-serif; color: #eaf7d9; background: var(--painel);
+    border: 2px solid rgba(166, 229, 52, .5); border-radius: 16px; padding: 14px 18px; cursor: pointer; text-align: center; transition: transform .15s ease, border-color .3s, color .3s, background .3s; }
+  .alt sub { font-size: .65em; } .alt sup { font-size: .7em; }
+  .alt:active { transform: scale(.97); }
+  .alt.certo { border-color: #59d94f; color: #bff5b5; background: rgba(60, 150, 60, .25); }
+  .alt.errado { border-color: #e05a5a; color: #f3b7b7; }
+
+  /* ---------- Placar final ---------- */
+  #fim { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(6, 14, 6, .55); }
+  #fim.show { display: flex; }
+  .fimCard { width: 100%; max-width: 380px; text-align: center; background: var(--painel); border: 2px solid rgba(166, 229, 52, .4); border-radius: 22px; padding: 28px 22px; box-shadow: 0 18px 48px rgba(0, 0, 0, .55); animation: pop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
+  .fimCard h2 { margin: 0 0 6px; font-size: clamp(20px, 6vw, 26px); }
+  .fimNota { font-size: clamp(48px, 16vw, 74px); font-weight: 900; color: var(--acid); line-height: 1.05; }
+  .fimNota small { font-size: .32em; color: #9fc06a; font-weight: 700; }
+  .fimSub { color: #cfe3b6; margin: 4px 0 20px; font-size: 16px; }
+  .fimBtns { display: flex; gap: 12px; justify-content: center; }
+  .btnSec { font: 800 16px system-ui, sans-serif; color: #eaf7d9; background: transparent; border: 2px solid rgba(166, 229, 52, .5); border-radius: 14px; padding: 10px 18px; cursor: pointer; }
+
+  /* ---------- Flash vermelho de erro ---------- */
+  #flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: radial-gradient(circle, rgba(224, 60, 60, .55), rgba(224, 60, 60, 0) 70%); }
+  #flash.on { animation: flashRed .5s ease; }
+  @keyframes flashRed { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+  body.treme #quiz { animation: shake .5s ease; }
+  @keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px); } 40%, 60% { transform: translateX(8px); } }
+
+  #confete { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<div id="inicio">
+  <h1>Quiz — Ácidos</h1>
+  <p>Nomenclatura, classificação e ionização dos ácidos inorgânicos. Responda e veja sua nota no final.</p>
+  <button class="btnPrim" id="comecar">Começar</button>
+</div>
+
+<div id="quiz" aria-hidden="true">
+  <div id="progresso"></div>
+  <div id="inner">
+    <div id="letra"></div>
+    <div id="titulo"><div id="num"></div><div id="perg"></div></div>
+    <div id="palco"></div>
+    <div id="alts"><button class="alt" data-i="0"></button><button class="alt" data-i="1"></button><button class="alt" data-i="2"></button></div>
+  </div>
+</div>
+
+<div id="fim">
+  <div class="fimCard">
+    <h2>Fim do quiz!</h2>
+    <div class="fimNota" id="fimNota">0,0<small>/10</small></div>
+    <div class="fimSub" id="fimSub">0 de 0 acertos</div>
+    <div class="fimBtns"><button class="btnSec" id="refazer">Refazer</button><button class="btnPrim" id="fechar">Ok</button></div>
+  </div>
+</div>
+
+<div id="flash"></div>
+<canvas id="confete"></canvas>
+<div id="versao">v1.0.0</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const subF = f => String(f).replace(/([A-Za-z\)])(\d+)/g, '$1<sub>$2</sub>');   // H2O -> H<sub>2</sub>O
+
+/* ============ BANCO DE QUESTÕES ============
+   Extraído/adaptado dos quizzes do app de Ácidos. Modos: 'texto' (só enunciado + alternativas),
+   'frasco' (fórmula num frasco) e 'nome' (nome numa etiqueta larga). 'correta' é 0-indexado.
+   [REFORMULADO] = questão que no app era visual/interativa e virou múltipla escolha. */
+const BANCO = [
+  // Quiz 1 (app: 3 frascos com íons) [REFORMULADO] — resposta original: ácido = H2S
+  { faixa: 'q1', num: 'Questão 1', perg: 'Qual destas substâncias é um ácido de Arrhenius?', modo: 'texto',
+    itens: [{ alts: ['NaOH', 'NaCl', 'H2S'], correta: 2 }] },
+  // Quiz 2 (app: pipeta, "qual é o ácido") [REFORMULADO] — ácido = HCl
+  { faixa: 'q2', num: 'Questão 2', perg: 'Qual substância libera H⁺ na água (é o ácido)?', modo: 'texto',
+    itens: [{ alts: ['NaCl', 'HCl', 'KOH'], correta: 1 }] },
+  // Quiz 3 (app: papel de tornassol) [REFORMULADO] — ácido inorgânico = HNO3
+  { faixa: 'q3', num: 'Questão 3', perg: 'Qual destas é um ácido inorgânico?', modo: 'texto',
+    itens: [{ alts: ['Ca(OH)2', 'HNO3', 'NaCl'], correta: 1 }] },
+  // Quiz 4 (app: íons do HBr) — múltipla escolha original; correta = H⁺ e Br⁻
+  { faixa: 'q4', num: 'Questão 4', perg: 'Observando o HBr, quais íons ele produz em solução?', modo: 'texto',
+    itens: [{ alts: ['H⁺ e Br⁻', 'H⁻ e Br⁺', '2H⁺ e Br²⁻'], correta: 0 }] },
+  // Quiz 5 (app: arrastar pra completar a reação) [REFORMULADO]
+  { faixa: 'q5', num: 'Questão 5', perg: 'Complete a ionização:  HCl + H₂O →  Cl⁻ +  ___', modo: 'texto',
+    itens: [{ alts: ['H⁺', 'OH⁻', 'H₂'], correta: 0 }] },
+  // Força (app: quizF) [REFORMULADO]
+  { faixa: 'q6', num: 'Questão 6', perg: 'O que caracteriza um ácido forte?', modo: 'texto',
+    itens: [{ alts: ['Ter oxigênio na fórmula', 'Ser líquido', 'Ionizar bastante em água (libera muito H⁺)'], correta: 2 }] },
+  { faixa: 'q7', num: 'Questão 7', perg: 'Quanto à força, o HCl é classificado como:', modo: 'texto',
+    itens: [{ alts: ['Forte', 'Moderado', 'Fraco'], correta: 0 }] },
+  { faixa: 'q8', num: 'Questão 8', perg: 'Quanto à força, o H₃PO₄ é classificado como:', modo: 'texto',
+    itens: [{ alts: ['Forte', 'Moderado', 'Fraco'], correta: 1 }] },
+  // Quiz 5 do app (nomenclatura) — portado como está, com múltiplos itens
+  { faixa: 'q9', num: 'Questão 9', perg: 'Qual o nome do hidrácido a seguir?', modo: 'frasco',
+    itens: [
+      { disp: 'HCl', alts: ['ácido clórico', 'ácido cloroso', 'ácido clorídrico'], correta: 2 },
+      { disp: 'HF',  alts: ['ácido ferrídrico', 'ácido fluorídrico', 'ácido férrico'], correta: 1 },
+      { disp: 'H2S', alts: ['ácido salicídrico', 'ácido enxofídrico', 'ácido sulfídrico'], correta: 2 },
+    ] },
+  { faixa: 'q10', num: 'Questão 10', perg: 'Qual a fórmula do ácido abaixo?', modo: 'nome',
+    itens: [
+      { disp: 'Ácido Iodídrico',  alts: ['HIO', 'HI', 'HIO2'], correta: 1 },
+      { disp: 'Ácido Bromídrico', alts: ['HBm', 'HBO', 'HBr'], correta: 2 },
+    ] },
+  { faixa: 'q11', num: 'Questão 11', perg: 'Qual o nox do elemento central no oxiácido?', modo: 'frasco',
+    itens: [
+      { disp: 'H2CO3', alts: ['+2', '+3', '+4'], correta: 2 },
+      { disp: 'H2SO4', alts: ['+4', '+6', '+2'], correta: 1 },
+      { disp: 'HClO',  alts: ['+1', '+3', '+5'], correta: 0 },
+    ] },
+];
+
+// frasco (SVG simples) com a fórmula no rótulo
+function bottleSVG(disp) {
+  return '<svg class="frasco" viewBox="0 0 120 172" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect x="47" y="4" width="26" height="15" rx="3" fill="#8a5a25"/>' +
+    '<rect x="51" y="17" width="18" height="15" fill="#cfe0b8"/>' +
+    '<path d="M40 32 Q40 30 42 30 L78 30 Q80 30 80 32 L90 150 Q90 164 76 164 L44 164 Q30 164 30 150 Z" fill="#dfeecc" stroke="#9fc06a" stroke-width="2.5"/>' +
+    '<path d="M33 96 L87 96 L88 150 Q88 162 76 162 L44 162 Q32 162 32 150 Z" fill="rgba(150,200,225,.5)"/>' +
+    '<rect x="37" y="60" width="46" height="30" rx="5" fill="#fbfaf0" stroke="#d9d2a8" stroke-width="1.5"/>' +
+    '<text x="60" y="79" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-weight="800" font-size="16" fill="#2c2013">' + subF(disp) + '</text>' +
+    '</svg>';
+}
+
+/* ============ EFEITOS (WebAudio + confete) ============ */
+let AC = null;
+function sfx(tipo) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (tipo === 'certo') { beep(660, 0, .12); beep(880, .11, .16); beep(1180, .24, .22); }
+    else { beep(200, 0, .18, 'square'); beep(150, .16, .28, 'square'); }
+  } catch (e) {}
+}
+function beep(freq, delay, dur, type) {
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + delay;
+  o.type = type || 'triangle'; o.frequency.value = freq;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + .05);
+}
+// confete
+const cv = $('confete'), cx = cv.getContext('2d'); let confetes = [], confAF = 0;
+function resizeCV() { cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener('resize', resizeCV); resizeCV();
+function festa() {
+  const cores = ['#a6e534', '#ffd21e', '#6fb7ff', '#ff6fae', '#ff9d33'];
+  for (let i = 0; i < 140; i++) confetes.push({ x: innerWidth / 2, y: innerHeight * .35, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 4, r: 3 + Math.random() * 5, c: cores[i % cores.length], rot: Math.random() * 6 });
+  if (!confAF) confAF = requestAnimationFrame(tickConfete);
+}
+function tickConfete() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  confetes.forEach(p => { p.vy += .4; p.x += p.vx; p.y += p.vy; p.rot += .2; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.c; cx.fillRect(-p.r, -p.r, p.r * 2, p.r * 1.4); cx.restore(); });
+  confetes = confetes.filter(p => p.y < cv.height + 20);
+  if (confetes.length) confAF = requestAnimationFrame(tickConfete); else { confAF = 0; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+function tremerVermelho() { document.body.classList.remove('treme'); void document.body.offsetWidth; document.body.classList.add('treme'); setTimeout(() => document.body.classList.remove('treme'), 520);
+  const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+
+// narração por questão (placeholder: audios/<faixa>.mp3 — ignora se não existir)
+const narr = new Audio(); narr.preload = 'none';
+function tocarNarr(faixa) { try { narr.pause(); narr.src = 'audios/' + faixa + '.mp3'; const p = narr.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+
+/* ============ ENGINE ============ */
+let st = { qi: 0, ii: 0, resp: false, acertos: 0, total: 0 };
+function totalItens() { return BANCO.reduce((s, q) => s + q.itens.length, 0); }
+
+function aplicar() {
+  const Q = BANCO[st.qi], it = Q.itens[st.ii];
+  $('letra').textContent = Q.itens.length > 1 ? String.fromCharCode(97 + st.ii) + ')' : '';
+  $('num').textContent = Q.num;
+  $('perg').innerHTML = Q.perg;
+  const palco = $('palco');
+  if (Q.modo === 'frasco') palco.innerHTML = bottleSVG(it.disp);
+  else if (Q.modo === 'nome') palco.innerHTML = '<div class="etiqueta">' + it.disp + '</div>';
+  else palco.innerHTML = '';
+  $('alts').querySelectorAll('.alt').forEach((b, i) => {
+    b.innerHTML = it.alts[i] != null ? subF(it.alts[i]) : '';
+    b.style.display = it.alts[i] != null ? '' : 'none';
+    b.classList.remove('certo', 'errado'); b.disabled = false;
+  });
+  st.resp = false;
+  $('progresso').textContent = 'Questão ' + (st.qi + 1) + ' de ' + BANCO.length;
+  const p = palco; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+}
+function montarQuestao(qi) { st.qi = qi; st.ii = 0; aplicar(); tocarNarr(BANCO[qi].faixa); }
+
+function responder(i, btn) {
+  if (st.resp) return; st.resp = true;
+  const it = BANCO[st.qi].itens[st.ii];
+  $('alts').querySelectorAll('.alt').forEach(b => b.disabled = true);
+  const certo = (i === it.correta);
+  st.total++; if (certo) st.acertos++;
+  btn.classList.add(certo ? 'certo' : 'errado');
+  if (certo) { sfx('certo'); festa(); }
+  else { sfx('erro'); tremerVermelho(); const c = $('alts').querySelector('.alt[data-i="' + it.correta + '"]'); if (c) c.classList.add('certo'); }
+  setTimeout(avancar, certo ? 1000 : 1300);
+}
+function avancar() {
+  const Q = BANCO[st.qi];
+  if (st.ii < Q.itens.length - 1) { st.ii++; aplicar(); return; }   // próximo item da mesma questão
+  if (st.qi < BANCO.length - 1) { trocarQuestao(st.qi + 1); return; } // próxima questão (desliza)
+  fim();
+}
+function trocarQuestao(qi) {
+  const inner = $('inner');
+  inner.style.transition = 'transform .45s ease, opacity .45s ease'; inner.style.transform = 'translateX(95vw)'; inner.style.opacity = '0';
+  setTimeout(() => {
+    montarQuestao(qi);
+    inner.style.transition = 'none'; inner.style.transform = 'translateX(-95vw)'; inner.style.opacity = '0'; void inner.offsetWidth;
+    inner.style.transition = 'transform .5s ease, opacity .5s ease'; inner.style.transform = 'translateX(0)'; inner.style.opacity = '1';
+  }, 470);
+}
+function fim() {
+  const nota = st.total ? (st.acertos / st.total) * 10 : 0;
+  $('fimNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
+  $('fimSub').textContent = st.acertos + ' de ' + st.total + ' acertos';
+  $('quiz').classList.remove('show'); $('fim').classList.add('show');
+  if (nota >= 6) festa();
+}
+function comecar() {
+  st = { qi: 0, ii: 0, resp: false, acertos: 0, total: 0 };
+  $('inicio').classList.add('hide'); $('fim').classList.remove('show');
+  const inner = $('inner'); inner.style.transition = 'none'; inner.style.transform = ''; inner.style.opacity = '1';
+  $('quiz').classList.add('show');
+  montarQuestao(0);
+}
+
+$('comecar').addEventListener('click', comecar);
+$('refazer').addEventListener('click', comecar);
+$('fechar').addEventListener('click', () => { $('fim').classList.remove('show'); $('inicio').classList.remove('hide'); });
+$('alts').querySelectorAll('.alt').forEach(b => b.addEventListener('click', () => responder(parseInt(b.dataset.i, 10), b)));
+
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
