@@ -1037,29 +1037,8 @@
   @keyframes q4Entra { from { opacity: 0; transform: translateX(46px); } to { opacity: 1; transform: none; } }
   /* efeito de transição ao ABRIR cada questão (entrada do card) */
   @keyframes quizPop { from { opacity: 0; transform: translateY(28px) scale(.95); } to { opacity: 1; transform: none; } }
-  #quiz1.show .q1card, #quiz3.show .q3card, #quiz4.show .q4card, #quizFim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
+  #quiz1.show .q1card, #quiz3.show .q3card, #quiz4.show .q4card { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
   /* ---- Card de nota final ---- */
-  #quizFim {
-    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
-    padding: 20px; opacity: 0; pointer-events: none; transition: opacity .45s ease;
-    background: radial-gradient(circle at 50% 40%, rgba(6, 20, 4, .82), rgba(3, 10, 2, .95));
-  }
-  #quizFim.show { opacity: 1; pointer-events: auto; }
-  #quizFim .qfCard { text-align: center; width: 100%; max-width: 420px; }
-  #quizFim .qfTit { font-family: system-ui, sans-serif; font-weight: 900; color: #a6e534; font-size: clamp(20px, 5.6vw, 28px); margin-bottom: .15em; }
-  #quizFim .qfNota { font-family: system-ui, sans-serif; font-weight: 900; color: #f2fbe4; font-size: clamp(58px, 18vw, 88px); line-height: 1.05; text-shadow: 0 3px 16px rgba(0, 0, 0, .5); }
-  #quizFim .qfNota small { font-size: .36em; opacity: .55; font-weight: 800; }
-  #quizFim .qfSub { font-family: system-ui, sans-serif; font-weight: 600; color: #cfe8a8; font-size: clamp(14px, 4vw, 17px); margin-top: .1em; }
-  #quizFim .qfBtns { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  #quizFim .qfBtns button {
-    font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px);
-    padding: .7em 1.9em; border-radius: 999px; cursor: pointer; border: 2px solid transparent;
-    transition: transform .15s ease, background .2s ease, border-color .2s ease;
-  }
-  #quizFim .qfBtns button:active { transform: scale(.95); }
-  #quizFim .qfPrim { color: #0a1a06; border: none; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); }
-  #quizFim .qfSec { color: #a6e534; background: transparent; border-color: rgba(166, 229, 52, .55); }
-  #quizFim .qfSec:hover { background: rgba(166, 229, 52, .12); }
   /* ===== Questão 4: classificar hidrácidos x oxiácidos (arrastar frascos) ===== */
   #quizF {
     position: fixed; inset: 0; z-index: 62; opacity: 0; pointer-events: none;
@@ -2332,20 +2311,6 @@
   #quizMini .qm-opt:disabled { cursor: default; }
   #quizMini .qm-opt.certo  { background: rgba(120, 220, 60, .35); border-color: #a6e534; color: #fff; box-shadow: 0 0 20px rgba(166, 229, 52, .5); transform: translateY(-2px) scale(1.04); }
   #quizMini .qm-opt.errado { background: rgba(230, 50, 50, .32); border-color: #ff5a5a; color: #fff; }
-  #qmFim { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .45s ease; background: radial-gradient(circle at 50% 40%, rgba(6, 20, 4, .82), rgba(3, 10, 2, .95)); }
-  #qmFim.show { opacity: 1; pointer-events: auto; }
-  #qmFim .qfCard { text-align: center; width: 100%; max-width: 420px; }
-  #qmFim .qfTit { font-family: system-ui, sans-serif; font-weight: 900; color: #a6e534; font-size: clamp(20px, 5.6vw, 28px); margin-bottom: .15em; }
-  #qmFim .qfNota { font-family: system-ui, sans-serif; font-weight: 900; color: #f2fbe4; font-size: clamp(58px, 18vw, 88px); line-height: 1.05; text-shadow: 0 3px 16px rgba(0, 0, 0, .5); }
-  #qmFim .qfNota small { font-size: .36em; opacity: .55; font-weight: 800; }
-  #qmFim .qfSub { font-family: system-ui, sans-serif; font-weight: 600; color: #cfe8a8; font-size: clamp(14px, 4vw, 17px); margin-top: .1em; }
-  #qmFim .qfBtns { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  #qmFim .qfBtns button { font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); padding: .7em 1.9em; border-radius: 999px; cursor: pointer; border: 2px solid transparent; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
-  #qmFim .qfBtns button:active { transform: scale(.95); }
-  #qmFim .qfPrim { color: #0a1a06; border: none; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); }
-  #qmFim .qfSec { color: #a6e534; background: transparent; border-color: rgba(166, 229, 52, .55); }
-  #qmFim .qfSec:hover { background: rgba(166, 229, 52, .12); }
-  #qmFim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
   /* ---- Quiz 2 (H ionizáveis): fórmula/equação + 4 alternativas ---- */
   #quizMini2 { position: fixed; inset: 0; z-index: 44; pointer-events: none; display: none; }
   #quizMini2.show { display: block; }   /* escondido = display:none -> some do hit-test */
@@ -2405,34 +2370,6 @@
   }
   #quizMini2 .qm2-opt.certo  { background: rgba(120, 220, 60, .35); border-color: #a6e534; color: #fff; box-shadow: 0 0 20px rgba(166, 229, 52, .5); transform: translateY(-2px) scale(1.03); }
   #quizMini2 .qm2-opt.errado { background: rgba(230, 50, 50, .32); border-color: #ff5a5a; color: #fff; }
-  #qm2Fim { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .45s ease; background: radial-gradient(circle at 50% 40%, rgba(6, 20, 4, .82), rgba(3, 10, 2, .95)); }
-  #qm2Fim.show { opacity: 1; pointer-events: auto; }
-  #qm2Fim .qfCard { text-align: center; width: 100%; max-width: 420px; }
-  #qm2Fim .qfTit { font-family: system-ui, sans-serif; font-weight: 900; color: #a6e534; font-size: clamp(20px, 5.6vw, 28px); margin-bottom: .15em; }
-  #qm2Fim .qfNota { font-family: system-ui, sans-serif; font-weight: 900; color: #f2fbe4; font-size: clamp(58px, 18vw, 88px); line-height: 1.05; text-shadow: 0 3px 16px rgba(0, 0, 0, .5); }
-  #qm2Fim .qfNota small { font-size: .36em; opacity: .55; font-weight: 800; }
-  #qm2Fim .qfSub { font-family: system-ui, sans-serif; font-weight: 600; color: #cfe8a8; font-size: clamp(14px, 4vw, 17px); margin-top: .1em; }
-  #qm2Fim .qfBtns { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  #qm2Fim .qfBtns button { font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); padding: .7em 1.9em; border-radius: 999px; cursor: pointer; border: 2px solid transparent; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
-  #qm2Fim .qfBtns button:active { transform: scale(.95); }
-  #qm2Fim .qfPrim { color: #0a1a06; border: none; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); }
-  #qm2Fim .qfSec { color: #a6e534; background: transparent; border-color: rgba(166, 229, 52, .55); }
-  #qm2Fim .qfSec:hover { background: rgba(166, 229, 52, .12); }
-  #qm2Fim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
-  #qzFim { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .45s ease; background: radial-gradient(circle at 50% 40%, rgba(6, 20, 4, .82), rgba(3, 10, 2, .95)); }
-  #qzFim.show { opacity: 1; pointer-events: auto; }
-  #qzFim .qfCard { text-align: center; width: 100%; max-width: 420px; }
-  #qzFim .qfTit { font-family: system-ui, sans-serif; font-weight: 900; color: #a6e534; font-size: clamp(20px, 5.6vw, 28px); margin-bottom: .15em; }
-  #qzFim .qfNota { font-family: system-ui, sans-serif; font-weight: 900; color: #f2fbe4; font-size: clamp(58px, 18vw, 88px); line-height: 1.05; text-shadow: 0 3px 16px rgba(0, 0, 0, .5); }
-  #qzFim .qfNota small { font-size: .36em; opacity: .55; font-weight: 800; }
-  #qzFim .qfSub { font-family: system-ui, sans-serif; font-weight: 600; color: #cfe8a8; font-size: clamp(14px, 4vw, 17px); margin-top: .1em; }
-  #qzFim .qfBtns { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  #qzFim .qfBtns button { font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); padding: .7em 1.9em; border-radius: 999px; cursor: pointer; border: 2px solid transparent; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
-  #qzFim .qfBtns button:active { transform: scale(.95); }
-  #qzFim .qfPrim { color: #0a1a06; border: none; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); }
-  #qzFim .qfSec { color: #a6e534; background: transparent; border-color: rgba(166, 229, 52, .55); }
-  #qzFim .qfSec:hover { background: rgba(166, 229, 52, .12); }
-  #qzFim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
   /* (v1.490) revisão da tabela de NOX: régua 0..+7 com duas bolinhas arrastáveis */
   #tnox { position: fixed; left: 50%; top: 40%; width: min(86vw, 560px); height: 120px; transform: translate(-50%, -50%); z-index: 44;
     opacity: 0; pointer-events: none; transition: opacity .5s ease; font-family: system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -2465,20 +2402,6 @@
     bottom: calc(84px + 12.7vh + env(safe-area-inset-bottom)); transform: translateX(calc(-50% - 0.4vw)); }   /* (v1.497) ← 0,4% e ↑ 12,7% da tela */
   #tnOpcoes .nom-opt { font-size: clamp(17px, 4.8vw, 25px); padding: 10px 20px; }
   /* (v1.488) card de nota do Quiz 5 (mesmo visual do qzFim) */
-  #q5Fim { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .45s ease; background: radial-gradient(circle at 50% 40%, rgba(6, 20, 4, .82), rgba(3, 10, 2, .95)); }
-  #q5Fim.show { opacity: 1; pointer-events: auto; }
-  #q5Fim .qfCard { text-align: center; width: 100%; max-width: 420px; }
-  #q5Fim .qfTit { font-family: system-ui, sans-serif; font-weight: 900; color: #a6e534; font-size: clamp(20px, 5.6vw, 28px); margin-bottom: .15em; }
-  #q5Fim .qfNota { font-family: system-ui, sans-serif; font-weight: 900; color: #f2fbe4; font-size: clamp(58px, 18vw, 88px); line-height: 1.05; text-shadow: 0 3px 16px rgba(0, 0, 0, .5); }
-  #q5Fim .qfNota small { font-size: .36em; opacity: .55; font-weight: 800; }
-  #q5Fim .qfSub { font-family: system-ui, sans-serif; font-weight: 600; color: #cfe8a8; font-size: clamp(14px, 4vw, 17px); margin-top: .1em; }
-  #q5Fim .qfBtns { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  #q5Fim .qfBtns button { font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(15px, 4.2vw, 18px); padding: .7em 1.9em; border-radius: 999px; cursor: pointer; border: 2px solid transparent; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
-  #q5Fim .qfBtns button:active { transform: scale(.95); }
-  #q5Fim .qfPrim { color: #0a1a06; border: none; background: linear-gradient(145deg, #b4f04a, #7fc400); box-shadow: 0 6px 18px rgba(120, 200, 40, .45); }
-  #q5Fim .qfSec { color: #a6e534; background: transparent; border-color: rgba(166, 229, 52, .55); }
-  #q5Fim .qfSec:hover { background: rgba(166, 229, 52, .12); }
-  #q5Fim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
   #quizForca { position: fixed; inset: 0; z-index: 44; pointer-events: none; display: none; font-family: system-ui, sans-serif; }
   #quizForca.show { display: block; }
   @media (orientation: portrait) { #quizForca .qf-num { top: 23.5%; } #quizForca .qf-enun { top: calc(23.5% + 1.7em); } #quizForca .qf-palco { top: 35%; } }   /* no celular, abaixo do "c)" */
@@ -2853,6 +2776,49 @@
   }
   #camDevGo { background: linear-gradient(145deg, #baf34f, var(--acid-2)); color: #0a1a06; }
   #camDevClose { background: transparent; color: var(--acid); border: 1px solid rgba(166,229,52,.45); }
+  /* ===== Boletim: card de nota do fim dos quizzes (os cinco usam o mesmo) ===== */
+  .boletim {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box;
+    opacity: 0; pointer-events: none; transition: opacity .45s ease; background: rgba(4, 10, 3, .62); font-family: system-ui, sans-serif;
+  }
+  .boletim.show { opacity: 1; pointer-events: auto; }
+  .boletim .qfCard {
+    box-sizing: border-box; width: min(342px, 92vw); max-height: 100%; border-radius: 26px; overflow: hidden auto; text-align: left;
+    background: #0f1c0b; border: 1.5px solid rgba(166, 229, 52, .4); box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  }
+  .boletim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
+  .bol-topo { display: flex; align-items: center; gap: 12px; padding: 18px 22px 16px; background: #a6e534; color: #0a1a06; }
+  .bol-ini { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #0a1a06; color: #c6f06b; font-size: 17px; font-weight: 900; }
+  .bol-ini svg { width: 24px; height: 24px; }
+  .bol-quem { min-width: 0; }
+  .bol-nome { font-size: 19px; font-weight: 900; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+  .bol-quiz { margin-top: 2px; font-size: 13px; font-weight: 700; line-height: 1.25; opacity: .8; }
+  .bol-corpo { padding: 16px 22px 8px; }
+  .bol-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bol-rot { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #a9c493; }
+  .boletim .qfNota { font-size: 72px; font-weight: 900; line-height: 1; color: #f2fbe4; white-space: nowrap; }
+  .boletim .qfNota small { margin-left: 3px; font-size: 22px; font-weight: 800; color: #8fa67c; }
+  .bol-medalha { flex: none; text-align: center; font-size: 14px; font-weight: 900; color: #a6e534; }
+  .bol-medalha svg { display: block; width: 58px; height: 58px; margin: 0 auto 4px; }
+  .boletim .qfSub { margin-top: 8px; font-size: 15px; font-weight: 700; color: #eaf7d9; }
+  .bol-itens { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding: 14px; border-radius: 16px; background: #16260f; }
+  .bol-q { display: flex; align-items: flex-start; }
+  .bol-q > b { flex: none; width: 34px; font-size: 13px; font-weight: 800; line-height: 22px; color: #a9c493; }
+  .bol-q > div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bol-q i { box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #5f7a4e; }
+  .bol-q i.ok { border: 0; background: #a6e534; }
+  .bol-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #a9c493; }
+  .boletim .qfBtns { display: flex; gap: 10px; margin-top: 16px; }
+  .boletim .qfBtns button { height: 50px; padding: 0 10px; border-radius: 999px; font: 800 16px system-ui, sans-serif; cursor: pointer; transition: transform .15s ease; }
+  .boletim .qfBtns button:active { transform: scale(.95); }
+  .boletim .qfSec { flex: 1; border: 2px solid rgba(166, 229, 52, .6); background: transparent; color: #d8f5a8; }
+  .boletim .qfBtns .qfPrim { flex: 1.3; border: 0; background: #a6e534; color: #0a1a06; font-weight: 900; box-shadow: 0 6px 22px rgba(166, 229, 52, .35); }
+  .bol-inicio { display: block; min-height: 44px; margin: 4px auto 0; padding: 0 16px; border: 0; background: none; color: #c6f06b; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+  @media (max-height: 620px) {   /* tela baixa: tudo mais junto, pro card caber inteiro */
+    .bol-topo { padding: 12px 22px 10px; } .bol-corpo { padding: 10px 22px 2px; }
+    .boletim .qfNota { font-size: 60px; } .bol-itens { margin-top: 10px; padding: 10px 14px; gap: 7px; } .boletim .qfBtns { margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .boletim.show .qfCard { animation: none; } }
 </style>
 </head>
 <body>
@@ -2926,7 +2892,7 @@
 </dialog>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.521.0</div>
+<div id="versao">v1.522.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3120,9 +3086,8 @@
 </div>
 
 <!-- Card de nota final do quiz -->
-<div id="quizFim">
+<div id="quizFim" class="boletim">
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
     <div class="qfNota" id="qfNota">0,0<small>/10</small></div>
     <div class="qfSub" id="qfSub">0 de 0 acertos</div>
     <div class="qfBtns">
@@ -3363,9 +3328,8 @@
     <button class="qm-opt" data-v="oxi">2. Oxiácido</button>
   </div>
 </div>
-<div id="qmFim">
+<div id="qmFim" class="boletim">
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
     <div class="qfNota" id="qmFimNota">0,0<small>/10</small></div>
     <div class="qfSub" id="qmFimSub">0 de 6 acertos</div>
     <div class="qfBtns">
@@ -3387,9 +3351,8 @@
     <button class="qm2-opt" data-cat="4">4. Tetrácido</button>
   </div>
 </div>
-<div id="qm2Fim">
+<div id="qm2Fim" class="boletim">
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
     <div class="qfNota" id="qm2FimNota">0,0<small>/10</small></div>
     <div class="qfSub" id="qm2FimSub">0 de 8 acertos</div>
     <div class="qfBtns">
@@ -3416,9 +3379,8 @@
   <div class="tnBola" id="tnA"><span class="tnV"></span></div><div class="tnBola" id="tnB"><span class="tnV"></span></div></div>
 <button id="tnConf">Confirmar</button>
 <div id="tnOpcoes" class="nomOpcoes"><button class="nom-opt" data-i="0"></button><button class="nom-opt" data-i="1"></button><button class="nom-opt" data-i="2"></button></div>
-<div id="q5Fim">   <!-- (v1.488) fim do Quiz 5: nota + áudio de retorno -->
+<div id="q5Fim" class="boletim">   <!-- (v1.488) fim do Quiz 5: nota + áudio de retorno -->
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
     <div class="qfNota" id="q5FimNota">0,0<small>/10</small></div>
     <div class="qfSub" id="q5FimSub">0 de 16 acertos</div>
     <div class="qfBtns">
@@ -3427,9 +3389,8 @@
     </div>
   </div>
 </div>
-<div id="qzFim">
+<div id="qzFim" class="boletim">
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
     <div class="qfNota" id="qzFimNota">0,0<small>/10</small></div>
     <div class="qfSub" id="qzFimSub">0 de 9 acertos</div>
     <div class="qfBtns">
@@ -8941,18 +8902,58 @@ $id('homeBtn').addEventListener('click', () => { if ($id('veuD1')) $id('veuD1').
   irParaCamera(CAM_CAPA, true, 1200, true); // de volta ao enquadramento da capa (relógio real: o áudio acabou de pausar)
 });
 
+// ---------- Boletim: card de nota do fim dos quizzes ----------
+// monta em volta da nota, do "X de Y" e dos botões que já estão no HTML (os ids e os listeners deles não mudam)
+const BOL_PESSOA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>';
+const BOL_MEDALHA = '<svg viewBox="0 0 48 48" fill="none" stroke="#a6e534" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 27.5 12.5 43l7-3 4.5 5 4.5-5 7 3L31 27.5"/><circle cx="24" cy="17" r="13.5"/><path d="m24 10 2.2 4.5 4.9.7-3.5 3.4.8 4.9-4.4-2.3-4.4 2.3.8-4.9-3.5-3.4 4.9-.7z"/></svg>';
+document.querySelectorAll('.boletim .qfCard').forEach(card => {
+  const nota = card.querySelector('.qfNota'), sub = card.querySelector('.qfSub'), btns = card.querySelector('.qfBtns');
+  card.insertAdjacentHTML('afterbegin', '<div class="bol-topo"><div class="bol-ini"></div><div class="bol-quem"><div class="bol-nome"></div><div class="bol-quiz"></div></div></div>'
+    + '<div class="bol-corpo"><div class="bol-linha"><div><div class="bol-rot">SUA NOTA</div></div><div class="bol-medalha">' + BOL_MEDALHA + '<span class="bol-msg"></span></div></div>'
+    + '<div class="bol-itens"></div><button type="button" class="bol-inicio">Voltar pro início</button></div>');
+  card.querySelector('.bol-rot').after(nota);
+  card.querySelector('.bol-linha').after(sub);
+  card.querySelector('.bol-itens').after(btns);
+  card.querySelector('.bol-inicio').addEventListener('click', () => {   // fecha o quiz que estiver aberto (e cala a fala dele) e volta pra capa
+    vib18(10);
+    if (qg.acabou) qgFechar(); else fecharQuizFim();
+    esconderQuizMini(); esconderQuizMini2(); esconderQuizForca(); esconderQuiz5();
+    $id('homeBtn').click();
+  });
+});
+function boletimAluno(nome) {
+  const p = nome.split(' ').filter(Boolean), ini = p.length ? [...p[0]][0] + (p.length > 1 ? [...p[p.length - 1]][0] : '') : '';
+  document.querySelectorAll('.boletim').forEach(b => {
+    b.querySelector('.bol-nome').textContent = nome || 'Fim do quiz!';
+    const c = b.querySelector('.bol-ini'); if (ini) c.textContent = ini.toUpperCase(); else c.innerHTML = BOL_PESSOA;
+  });
+}
+// linhas: uma lista por questão, com true (acertou de primeira) ou false em cada item. Só uma lista = quiz sem divisão em questões, sem rótulo
+function boletim(id, quiz, nota, acertos, total, linhas) {
+  const b = $id(id);
+  b.querySelector('.bol-quiz').textContent = quiz;
+  b.querySelector('.qfNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
+  b.querySelector('.qfSub').textContent = acertos + ' de ' + total + ' acertos de primeira';
+  b.querySelector('.bol-msg').textContent = nota >= 9 ? 'Arrasou!' : nota >= 7 ? 'Mandou bem!' : nota >= 5 ? 'Quase lá!' : 'Bora revisar?';
+  b.querySelector('.bol-itens').innerHTML = linhas.map((l, q) => !l || !l.length ? '' : '<div class="bol-q">' + (linhas.length > 1 ? '<b>Q' + (q + 1) + '</b>' : '')
+    + '<div>' + l.map(ok => '<i' + (ok ? ' class="ok"' : '') + '></i>').join('') + '</div></div>').join('')
+    + '<div class="bol-leg"><span>● acertou de primeira</span><span>◌ precisou de dica</span></div>';
+  b.querySelector('.qfCard').scrollTop = 0;
+}
+const nomeNoSumario = faixa => SUMARIO.find(s => s.faixa === idxFaixa(faixa)).titulo;
+
 // ---------- Nome do aluno: pedido ao apertar TUTORIAL ou COMEÇAR (antes de seguir), aparece nos cards de nota ----------
 (function () {
   const K = 'acidos-aluno', dlg = $id('nomeDlg'), campo = $id('nomeInput');
   let nome = '', confirmado = false, destino = null;   // confirmado: já informou o nome nesta visita (não pergunta de novo)
   try { nome = localStorage.getItem(K) || ''; } catch (e) {}
-  // uma linha em cada card: depois do título dos quizzes e antes da nota do minigame
-  const linhas = [...document.querySelectorAll('.qfTit, .qffc-tit, #gameCard .gc-score')].map(ref => {
+  // uma linha nos cards que não são boletim: depois do título do Quiz 4 e antes da nota do minigame
+  const linhas = [...document.querySelectorAll('.qffc-tit, #gameCard .gc-score')].map(ref => {
     const d = document.createElement('div'); d.className = 'alunoNome';
     ref.insertAdjacentElement(ref.classList.contains('gc-score') ? 'beforebegin' : 'afterend', d);
     return d;
   });
-  const mostrar = () => linhas.forEach(d => { d.textContent = nome; });
+  const mostrar = () => { linhas.forEach(d => { d.textContent = nome; }); boletimAluno(nome); };
   // escuta na captura: roda antes da ação do botão e a segura até o aluno apertar Continuar
   [$id('btnTutorial'), $id('btnComecar')].forEach(botao => botao.addEventListener('click', e => {
     if (confirmado) return;
@@ -10017,8 +10018,7 @@ function qgNota() {
   const v = Object.values(qg.notas), ac = v.filter(Boolean).length, nota = v.length ? ac / v.length * 10 : 0;
   qgGrade.innerHTML = ''; quizGEl.classList.add('fim'); quizGEl.classList.remove('jogo'); qgTexto('');
   qg.acabou = true;
-  $id('qfNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
-  $id('qfSub').textContent = ac + ' de ' + v.length + (v.length === 1 ? ' exemplo certo' : ' exemplos certos') + ' de primeira';
+  boletim('quizFim', nomeNoSumario('dialogo1.1Q1'), nota, ac, v.length, QG.map((_, g) => QG[g].rodadas.map((_, r) => qg.notas[g + '-' + r]).filter(x => x !== undefined)));
   $id('quizFim').classList.add('show');
   playSfx('statistics');
   if (nota >= 6) qfFesta();   // os confetes deste ficam na frente do card
@@ -10748,6 +10748,8 @@ const QUIZ1_IONS = {
 };
 let quiz1Resp = false;
 let quizAcertos = 0, quizTotal = 0;   // pontuação do quiz inteiro (Q1..Q4)
+let quizItensOk = [[], [], [], [], []];   // o mesmo, item a item: [questão][item] = acertou de primeira? (boletim)
+function quizContar(questao, dePrimeira) { quizTotal++; if (dePrimeira) quizAcertos++; quizItensOk[questao - 1].push(dePrimeira); }
 // espalha os íons dentro do béquer (grade com leve jitter pra não empilhar) e sorteia o tempo do bob
 function montarBequer(el, defs) {
   const total = defs.reduce((s, d) => s + d.n, 0);
@@ -10782,7 +10784,7 @@ function abrirQuiz1() {
   if (!emQuizPrincipal()) return;
   vib18(10);
   $id('quizBtn').classList.remove('show');
-  quizAcertos = 0; quizTotal = 0; quiz1Erros = 0;   // zera a pontuação no começo do quiz
+  quizAcertos = 0; quizTotal = 0; quizItensOk = [[], [], [], [], []]; quiz1Erros = 0;   // zera a pontuação no começo do quiz
   $id('quiz1')._interagiu = false;
   montarQuiz1();
   $id('dica1Btn').style.display = 'none';   // (v1.300) sem o botão "Dicas": a dica vem sozinha no erro
@@ -10828,7 +10830,7 @@ function responderQuiz1(letra, btn) {
   quiz1Resp = true;
   DicaErro.tira();
   pararAudiosDasQuestoes();   // corta o áudio que estiver tocando
-  quizTotal++; if (quiz1Erros === 0) quizAcertos++;   // (v1.300) só conta acerto de primeira
+  quizContar(1, quiz1Erros === 0);   // (v1.300) só conta acerto de primeira
   q.querySelectorAll('.q1opt').forEach(b => b.disabled = true);
   btn.classList.remove('pista'); btn.classList.add('certo');
   playSfx('right'); playSfx('funfare'); festaConfete();
@@ -10977,7 +10979,7 @@ function responderQuizAcido(letra, btn) {
   quizAcidoResp = true;
   DicaErro.tira();
   pararAudiosDasQuestoes();
-  quizTotal++; if (!q._erros) quizAcertos++;   // só conta acerto de primeira
+  quizContar(2, !q._erros);   // só conta acerto de primeira
   q.querySelectorAll('.q2opt').forEach(b => b.disabled = true);
   btn.classList.remove('pista'); btn.classList.add('certo');
   playSfx('right'); playSfx('funfare'); festaConfete();
@@ -11070,7 +11072,7 @@ function responderQuiz2(letra, btn) {
     quiz2Resp = true;
     DicaErro.tira();
   pararAudiosDasQuestoes();   // corta o áudio que estiver tocando
-  quizTotal++; if (!q._erros) quizAcertos++;   // (v1.301) só conta acerto de primeira
+  quizContar(3, !q._erros);   // (v1.301) só conta acerto de primeira
   q.querySelectorAll('.q2opt').forEach(b => b.disabled = true);
   btn.classList.remove('pista'); btn.classList.add('certo');
   playSfx('right'); playSfx('funfare'); festaConfete();
@@ -11131,7 +11133,7 @@ function responderQuiz3(letra, btn) {
     DicaErro.tira();
   pararAudiosDasQuestoes();   // corta o áudio que estiver tocando
   $id('q3eq').classList.remove('show');
-  quizTotal++; if (!q._erros) quizAcertos++;   // (v1.301) só conta acerto de primeira
+  quizContar(4, !q._erros);   // (v1.301) só conta acerto de primeira
   q.querySelectorAll('.q3opt').forEach(b => b.disabled = true);
   btn.classList.remove('pista'); btn.classList.add('certo');
   playSfx('right'); playSfx('funfare'); festaConfete();
@@ -11223,7 +11225,7 @@ function q4Responder(ok, chip) {
   }
   q4Resp = true;
   DicaErro.tira();
-  quizTotal++; if (!q._erros) quizAcertos++;   // só conta acerto de primeira
+  quizContar(5, !q._erros);   // só conta acerto de primeira
   slot.innerHTML = chip.innerHTML; slot.classList.remove('errado'); slot.classList.add('certo');
   $id('q4opts').querySelectorAll('.q4chip').forEach(c => { c.style.pointerEvents = 'none'; });
   chip.classList.remove('pista'); chip.classList.add('certo');
@@ -11253,8 +11255,7 @@ function fecharQuiz4() { clearTimeout(_q4Timer); $id('quiz4').classList.remove('
 function mostrarQuizFim() {
   fecharQuiz4();
   const nota = quizTotal ? (quizAcertos / quizTotal) * 10 : 0;
-  $id('qfNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
-  $id('qfSub').textContent = quizAcertos + ' de ' + quizTotal + ' acertos';
+  boletim('quizFim', nomeNoSumario('dialogo1.5D'), nota, quizAcertos, quizTotal, quizItensOk);
   $id('quizFim').classList.add('show');
   playSfx('statistics');
   if (nota >= 6) festaConfete();
@@ -12661,7 +12662,7 @@ function abrirQuiz5() {
   const inner = $id('q5inner'); if (inner) { inner.style.transition = 'none'; inner.style.transform = ''; inner.style.opacity = '1'; }
   $id('quiz5').classList.add('show');
   $id('q5Fim').classList.remove('show');
-  q5.ac = [0, 0, 0, 0]; q5.errou = false;   // (v1.488) acertos de primeira por questão
+  q5.ac = [0, 0, 0, 0]; q5.itensOk = QUIZ5.map(Q => Q.itens.map(() => false)); q5.errou = false;   // (v1.488) acertos de primeira por questão
   q5MontarQuestao(0);
   const Q0 = QUIZ5[0]; q5TocarFaixaRevelar(Q0.faixa, Q0.revelarEm);   // toca quiz5-1 e revela o 1º item no tempo certo
 }
@@ -12679,7 +12680,7 @@ function q5Responder(i, btn) {
     return;
   }
   q5.resp = true;
-  if (!q5.errou && q5.ac) q5.ac[q5.qi]++; q5.errou = false;   // (v1.488) só conta o acerto de primeira
+  if (!q5.errou && q5.ac) { q5.ac[q5.qi]++; q5.itensOk[q5.qi][q5.ii] = true; } q5.errou = false;   // (v1.488) só conta o acerto de primeira
   alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
   btn.classList.add('certo');
   playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
@@ -12928,8 +12929,7 @@ function q5Fim() {
   const alts = $id('q5alts'); if (alts) alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
   const tot = QUIZ5.reduce((n, Q) => n + Q.itens.length, 0), ac = q5.ac || [0, 0, 0, 0];
   const acertos = ac.reduce((a, b) => a + b, 0), nota = tot ? acertos / tot * 10 : 10;
-  $id('q5FimNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
-  $id('q5FimSub').textContent = acertos + ' de ' + tot + ' acertos';
+  boletim('q5Fim', 'Quiz 5 · Nomenclatura dos ácidos', nota, acertos, tot, q5.itensOk || QUIZ5.map(Q => Q.itens.map(() => false)));
   const n = QUIZ5.map(Q => Q.itens.length);
   const partes = [['hi', (ac[0] + ac[1]) / (n[0] + n[1])], ['nx', ac[2] / n[2]], ['ox', ac[3] / n[3]]];
   const chave = nota >= 8 ? 'ot' : partes.reduce((m, x) => (x[1] < m[1] ? x : m))[0];   // nota baixa: revisa a parte com menos acertos
@@ -13823,7 +13823,7 @@ const QM_POOL = [
   { f: 'HF', t: 'hidra' }, { f: 'HCl', t: 'hidra' }, { f: 'HBr', t: 'hidra' }, { f: 'HI', t: 'hidra' }, { f: 'H2S', t: 'hidra' }, { f: 'HCN', t: 'hidra' },
   { f: 'H2SO4', t: 'oxi' }, { f: 'HNO3', t: 'oxi' }, { f: 'H3PO4', t: 'oxi' }, { f: 'H2CO3', t: 'oxi' }, { f: 'HClO', t: 'oxi' }, { f: 'HClO4', t: 'oxi' }, { f: 'H4SiO4', t: 'oxi' },
 ];
-let qmQuestoes = [], qmIdx = 0, qmResp = false, qmAcertos = 0, qmToken = 0, qmUltimaCerta = true;
+let qmQuestoes = [], qmIdx = 0, qmResp = false, qmAcertos = 0, qmItensOk = [], qmToken = 0, qmUltimaCerta = true;
 // frasco grande com a fórmula em destaque (sem nome)
 function qmRenderFrasco(f) {
   const defs = [];
@@ -13850,7 +13850,7 @@ function iniciarQuizMini() {
   const hidras = emb(QM_POOL.filter(a => a.t === 'hidra')).slice(0, 3);   // 3 hidrácidos
   const oxis = emb(QM_POOL.filter(a => a.t === 'oxi')).slice(0, 3);       // 3 oxiácidos
   qmQuestoes = emb(hidras.concat(oxis));                                   // embaralha os 6
-  qmIdx = 0; qmAcertos = 0; qmToken++;
+  qmIdx = 0; qmAcertos = 0; qmItensOk = []; qmToken++;
   quizMiniEl.setAttribute('aria-hidden', 'false'); quizMiniEl.classList.remove('show');
   $id('qmFim').classList.remove('show');
 }
@@ -13873,7 +13873,7 @@ function qmResponder(val, btn) {
   cortarAudiosQuiz();
   if (qmResp || !quizMiniEl.classList.contains('show')) return; qmResp = true;
   const acido = qmQuestoes[qmIdx], certo = (val === acido.t);
-  qmUltimaCerta = certo;
+  qmUltimaCerta = certo; qmItensOk[qmIdx] = certo;
   quizMiniEl.querySelectorAll('.qm-opt').forEach(b => b.disabled = true);
   btn.classList.add(certo ? 'certo' : 'errado');
   quizMiniEl.querySelector('.qm-opt[data-v="' + acido.t + '"]').classList.add('certo');   // destaca a correta
@@ -13903,8 +13903,7 @@ function qmDepoisFeedback() {
 function qmFimQuiz() {
   quizMiniEl.classList.remove('show');
   const nota = (qmAcertos / 6) * 10;
-  $id('qmFimNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
-  $id('qmFimSub').textContent = qmAcertos + ' de 6 acertos';
+  boletim('qmFim', nomeNoSumario('dialogo1.6A'), nota, qmAcertos, 6, [Array.from({ length: 6 }, (_, i) => !!qmItensOk[i])]);
   $id('qmFim').classList.add('show');
   playSfx('statistics');
   if (nota >= 6) festaConfete();
@@ -13948,7 +13947,7 @@ const QM2_EXC = [   // exceções: mostram a equação de ionização (o nº de 
   { f: 'H3PO2', cat: 1, exc: 'po2', eq: 'H<sub>3</sub>PO<sub>2</sub> &#8594; H<sup>+</sup> + H<sub>2</sub>PO<sub>2</sub><sup>&#8722;</sup>' },
   { f: 'H3BO3', cat: 1, exc: 'bo3', eq: 'H<sub>3</sub>BO<sub>3</sub> &#8594; H<sup>+</sup> + H<sub>2</sub>BO<sub>3</sub><sup>&#8722;</sup>' },
 ];
-let qm2Questoes = [], qm2Idx = 0, qm2Resp = false, qm2Acertos = 0, qm2Token = 0;
+let qm2Questoes = [], qm2Idx = 0, qm2Resp = false, qm2Acertos = 0, qm2ItensOk = [], qm2Token = 0;
 function qm2Sortear() {
   const emb = arr => arr.slice().sort(() => Math.random() - 0.5);
   const tri = emb(QM2_NORMAIS.filter(a => a.cat === 3)).slice(0, 1);
@@ -13970,7 +13969,7 @@ function iniciarQuizMini2() {
   cena17El.querySelector('.c17-sub').classList.add('show');
   cena17El.classList.remove('acidos', 'equacoes');   // some as equações do 1.7; fica só o subtítulo "b)"
   if (typeof c17aReset === 'function') c17aReset();   // limpa alerta/exceções que ficaram do 1.7A
-  qm2Questoes = qm2Sortear(); qm2Idx = 0; qm2Acertos = 0; qm2Token++; qm2ExcAcertos = 0;
+  qm2Questoes = qm2Sortear(); qm2Idx = 0; qm2Acertos = 0; qm2ItensOk = []; qm2Token++; qm2ExcAcertos = 0;
   quizMini2El.setAttribute('aria-hidden', 'false'); quizMini2El.classList.remove('show');
   $id('qm2Fim').classList.remove('show');
 }
@@ -14020,7 +14019,7 @@ function qm2Responder(cat) {
   const deUma = !quizMini2El._erros;
   quizMini2El.querySelectorAll('.qm2-opt').forEach(b => { b.disabled = true; b.classList.remove('pista', 'treme'); });
   btn.classList.add('certo');
-  if (deUma) qm2Acertos++;
+  if (deUma) qm2Acertos++; qm2ItensOk[qm2Idx] = deUma;
   playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete();
   const narr = q.exc && deUma ? qm2ExcAudio[q.exc][qm2ExcAcertos++] : qmElogio();   // o elogio da exceção é de quem acerta de primeira
   tocarAudioQuiz(narr);
@@ -14039,8 +14038,7 @@ function qm2Proceder() {
 function qm2FimQuiz() {
   quizMini2El.classList.remove('show');
   const nota = (qm2Acertos / 8) * 10;
-  $id('qm2FimNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
-  $id('qm2FimSub').textContent = qm2Acertos + ' de 8 acertos';
+  boletim('qm2Fim', nomeNoSumario('dialogo1.7B'), nota, qm2Acertos, 8, [Array.from({ length: 8 }, (_, i) => !!qm2ItensOk[i])]);
   $id('qm2Fim').classList.add('show');
   playSfx('statistics');
   if (nota >= 6) festaConfete();
@@ -14073,7 +14071,7 @@ const qzHtml = f => f.replace(/(\d+)/g, '<sub>$1</sub>');
 const qzAudio = { q2: new Audio('audios/quizf-2.mp3'), q3: new Audio('audios/quizf-3.mp3'), d1: new Audio('audios/dicaf-1.mp3'),
   d2a: new Audio('audios/dicaf-2a.mp3'), d2b: new Audio('audios/dicaf-2b.mp3'), d3: new Audio('audios/dicaf-3.mp3'), certa: new Audio('audios/dicaf-certa.mp3') };
 const quizForcaEl = $id('quizForca');
-let qzItens = [], qzIdx = 0, qzErros = 0, qzAcertos = 0, qzTrava = false, qzOrdem = [], qzToken = 0;
+let qzItens = [], qzIdx = 0, qzErros = 0, qzAcertos = 0, qzItensOk = [], qzTrava = false, qzOrdem = [], qzToken = 0;
 const qzEmb = arr => arr.slice().sort(() => Math.random() - 0.5);
 function qzSortear() {
   const por = c => qzEmb(Object.keys(QZ_AC).filter(k => QZ_AC[k].c === c));
@@ -14104,7 +14102,7 @@ function qzFrasco(k) {
   return '<svg class="fr" viewBox="0 0 320 300" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + b + '</svg>';
 }
 function iniciarQuizForca() {
-  qzToken++; qzItens = qzSortear(); qzIdx = 0; qzAcertos = 0;
+  qzToken++; qzItens = qzSortear(); qzIdx = 0; qzAcertos = 0; qzItensOk = [];
   quizForcaEl.setAttribute('aria-hidden', 'false'); quizForcaEl.classList.remove('show'); $id('qzFim').classList.remove('show');
   const tab = $id('c18eTab'); if (tab) tab.querySelectorAll('span').forEach(e => e.classList.remove('show'));   // a tabela do 1.8E sai
   c18CabGiz(true);   // o título e o "c)" ficam no quadro (a câmera vira pra parede escura e eles não aparecem no quiz)
@@ -14140,7 +14138,7 @@ function qzDica(it) { return it.q === 1 ? qzAudio.d1 : it.q === 3 ? qzAudio.d3 :
 function qzResultado(certo, marcarCerta) {
   const it = qzItens[qzIdx], tok = qzToken;
   if (certo) {
-    if (!qzErros) qzAcertos++;
+    if (!qzErros) qzAcertos++; qzItensOk[qzIdx] = !qzErros;
     playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete(); const elg = qmElogio(); tocarAudioQuiz(elg);
     qzTrava = true; qmUmaVez(elg, () => qzProximo(), 4000); return;
   }
@@ -14206,8 +14204,7 @@ function qzProximo() {
 function qzFim() {
   quizForcaEl.classList.remove('show');
   const nota = qzAcertos / qzItens.length * 10;
-  $id('qzFimNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
-  $id('qzFimSub').textContent = qzAcertos + ' de ' + qzItens.length + ' acertos';
+  boletim('qzFim', nomeNoSumario('quizForca'), nota, qzAcertos, qzItens.length, [1, 2, 3].map(q => qzItens.map((it, i) => (it.q === q ? !!qzItensOk[i] : null)).filter(x => x !== null)));
   $id('qzFim').classList.add('show'); playSfx('statistics'); if (nota >= 6) festaConfete();
 }
 function esconderQuizForca() {
